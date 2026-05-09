@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>哲学辩论 · zxbl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="starfield" id="starfield"></div>
+
+    <header class="site-header">
+        <div class="brand" data-nav="home">
+            <span class="brand-symbol">Φ</span>
+            <div>
+                <div class="brand-zh">哲学辩论</div>
+                <div class="brand-en">A Dialogue Across Five Millennia</div>
+            </div>
+        </div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav">
+            <a class="nav-link active" data-nav="home">首页</a>
+            <a class="nav-link" data-nav="philo-square">哲学广场</a>
+            <a class="nav-link" data-nav="ask">提问</a>
+            <a class="nav-link" data-nav="topic-square">问题广场</a>
+            <a class="nav-link" data-nav="clone">克隆人物</a>
+            <a class="nav-link" data-nav="me">个人中心</a>
+            <div class="nav-auth" id="nav-auth"></div>
+        </nav>
+        <div class="nav-backdrop" id="nav-backdrop"></div>
+    </header>
+
+    <main id="app">
+        <!-- ========== 首页 ========== -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <h1 class="hero-title">邀请 5000 年的思想者<br/>同场辩论一个命题</h1>
+                <p class="hero-sub">从老子到尼采，从苏格拉底到福柯——提出你的问题，看他们如何回答、如何互相交锋。</p>
+                <div class="hero-cta">
+                    <button class="primary-btn hero-btn" data-nav="ask">
+                        <span>我要提问</span><span class="btn-arrow">→</span>
+                    </button>
+                    <button class="ghost-btn" data-nav="topic-square">浏览问题广场</button>
+                </div>
+            </div>
+
+            <section class="home-block">
+                <h2 class="home-block-title">精选命题</h2>
+                <div class="home-presets" id="home-presets"></div>
+            </section>
+
+            <section class="home-block">
+                <h2 class="home-block-title">最新辩论</h2>
+                <div class="square-list" id="home-latest-debates"></div>
+            </section>
+
+            <section class="home-block">
+                <h2 class="home-block-title">热门哲人</h2>
+                <div class="home-philos" id="home-philos"></div>
+            </section>
+        </section>
+
+        <!-- ========== 哲学广场（原辩论广场） ========== -->
+        <section id="page-philo-square" class="page">
+            <div class="page-header">
+                <h2>哲学广场 · 辩论</h2>
+                <div class="page-tabs">
+                    <button class="page-tab active" data-sq-sort="latest">最新</button>
+                    <button class="page-tab" data-sq-sort="hot">最热</button>
+                    <button class="page-tab" data-sq-mode="all">全部模式</button>
+                    <button class="page-tab" data-sq-mode="zhihu">仅知乎</button>
+                    <button class="page-tab" data-sq-mode="chat">仅群聊</button>
+                </div>
+            </div>
+            <div class="square-list" id="philo-square-list"></div>
+        </section>
+
+        <!-- ========== 提问（原 Composer） ========== -->
+        <section id="page-ask" class="page">
+            <div class="hero" style="padding: 20px 10px 24px;">
+                <h1 class="hero-title" style="font-size: 28px;">提出你的命题</h1>
+                <p class="hero-sub">选择参与者与模式，让思想者们在此交锋。</p>
+            </div>
+
+            <div class="composer">
+                <label class="composer-label">你的命题</label>
+                <textarea id="proposition-input" rows="3" placeholder="例如：自由意志是否真实存在？"></textarea>
+
+                <div class="preset-topics" id="preset-topics"></div>
+
+                <div class="composer-row">
+                    <div class="mode-switch">
+                        <label class="composer-label">模式</label>
+                        <div class="segmented">
+                            <button class="seg active" data-mode="zhihu">
+                                <span class="seg-title">知乎模式</span>
+                                <span class="seg-sub">每位哲学家独立长文，可评论追问</span>
+                            </button>
+                            <button class="seg" data-mode="chat">
+                                <span class="seg-title">群聊模式</span>
+                                <span class="seg-sub">实时思辨交锋，可 @ 追问、可暂停</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mode-switch">
+                    <label class="composer-label">辩论风格</label>
+                    <div class="segmented compact">
+                        <button class="seg active" data-style="sibian">
+                            <span class="seg-title">思辨</span>
+                            <span class="seg-sub">强制反驳、区分、追问</span>
+                        </button>
+                        <button class="seg" data-style="normal">
+                            <span class="seg-title">温和</span>
+                            <span class="seg-sub">各抒己见，不强制对抗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="participants-block">
+                    <div class="composer-label-row">
+                        <label class="composer-label">参与的哲学家 <span id="participant-count" class="count-badge">0</span></label>
+                        <div class="filter-actions">
+                            <button class="mini-btn" data-quick="all">全选</button>
+                            <button class="mini-btn" data-quick="none">全不选</button>
+                            <button class="mini-btn" data-quick="random8">随机 8 位</button>
+                        </div>
+                    </div>
+                    <div class="era-tabs" id="era-tabs"></div>
+                    <div class="philosopher-grid" id="philosopher-grid"></div>
+                </div>
+
+                <button class="primary-btn" id="start-debate-btn">
+                    <span>开始辩论</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== 问题广场 ========== -->
+        <section id="page-topic-square" class="page">
+            <div class="page-header">
+                <h2>问题广场 · 命题</h2>
+                <div class="page-tabs">
+                    <button class="page-tab active" data-tq-sort="latest">最新</button>
+                    <button class="page-tab" data-tq-sort="hot">最热</button>
+                </div>
+            </div>
+
+            <div class="topic-composer" id="topic-composer">
+                <input id="topic-new-title" class="clone-input" placeholder="你想讨论的问题标题（20 字内）" maxlength="60" />
+                <textarea id="topic-new-prop" rows="2" placeholder="详细表述这个命题（50-200 字）"></textarea>
+                <div class="topic-composer-row">
+                    <input id="topic-new-cat" class="clone-input" placeholder="分类（可选）：伦理学 / 政治哲学 / ..." maxlength="32" />
+                    <button class="primary-btn" id="topic-submit-btn" style="max-width: 200px;">
+                        <span>发布问题</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="square-list" id="topic-square-list"></div>
+        </section>
+
+        <!-- ========== 克隆人物 ========== -->
+        <section id="page-clone" class="page">
+            <div class="hero" style="padding: 20px 10px 24px;">
+                <h1 class="hero-title" style="font-size: 28px;">女娲 · 克隆任何人的思维</h1>
+                <p class="hero-sub">输入一个人的名字，让女娲从 0 蒸馏他的心智模型、决策启发式与表达 DNA。</p>
+            </div>
+
+            <div class="composer" id="clone-composer">
+                <label class="composer-label">人物姓名</label>
+                <input id="clone-name" type="text" placeholder="例如：苏格拉底 / 乔布斯 / 曹雪芹" class="clone-input" maxlength="64" />
+
+                <label class="composer-label" style="margin-top:16px;">英文名（可选）</label>
+                <input id="clone-name-en" type="text" placeholder="例如：Socrates / Steve Jobs" class="clone-input" maxlength="128" />
+
+                <label class="composer-label" style="margin-top:16px;">分类</label>
+                <div class="clone-categories" id="clone-categories"></div>
+
+                <label class="composer-label" style="margin-top:16px;">子分类（可选）</label>
+                <input id="clone-subcat" type="text" placeholder="例如：德国古典哲学 / 科技产品 / 戏剧" class="clone-input" maxlength="64" />
+
+                <div class="clone-search-status" id="clone-search-status"></div>
+
+                <button class="primary-btn" id="clone-submit-btn" style="margin-top:24px;">
+                    <span>开始克隆</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+
+            <div class="clone-progress" id="clone-progress">
+                <div class="cp-header">
+                    <h3 id="cp-title"></h3>
+                    <span class="cp-status" id="cp-status"></span>
+                </div>
+                <div class="cp-phases" id="cp-phases"></div>
+                <div class="cp-log-title">实时日志</div>
+                <pre class="cp-log" id="cp-log"></pre>
+                <div class="cp-actions" id="cp-actions"></div>
+            </div>
+
+            <div class="clone-mine" id="clone-mine-block">
+                <h3>我的克隆</h3>
+                <div id="clone-mine-list"></div>
+            </div>
+        </section>
+
+        <!-- ========== 个人中心 ========== -->
+        <section id="page-me" class="page">
+            <div class="me-hero" id="me-hero">
+                <div class="empty">请先登录以查看个人中心</div>
+            </div>
+            <div class="me-content" id="me-content" style="display:none;">
+                <div class="page-tabs me-tabs">
+                    <button class="page-tab active" data-me-tab="debates">我的辩论</button>
+                    <button class="page-tab" data-me-tab="topics">我的问题</button>
+                    <button class="page-tab" data-me-tab="clones">我的克隆</button>
+                    <button class="page-tab" data-me-tab="comments">我的评论</button>
+                </div>
+                <div class="me-list" id="me-list"></div>
+            </div>
+        </section>
+
+        <!-- ========== 辩论详情页 ========== -->
+        <section id="page-debate" class="page">
+            <div class="debate-header">
+                <button class="back-btn" data-nav-back>← 返回</button>
+                <div class="debate-meta">
+                    <div class="debate-mode-tag" id="debate-mode-tag"></div>
+                    <h2 id="debate-title"></h2>
+                    <p id="debate-proposition"></p>
+                </div>
+                <div class="debate-actions">
+                    <button class="icon-btn chat-pause-btn" id="chat-pause-btn" title="暂停讨论" style="display:none;">
+                        <span id="chat-pause-text">⏸ 暂停</span>
+                    </button>
+                    <button class="icon-btn" id="like-btn" title="点赞"><span>♥</span> <span id="like-count">0</span></button>
+                    <button class="icon-btn" id="share-btn" title="复制链接">🔗</button>
+                </div>
+            </div>
+
+            <div class="participants-bar" id="participants-bar"></div>
+
+            <!-- 知乎模式 -->
+            <div id="zhihu-container" class="zhihu-container"></div>
+
+            <!-- 群聊模式 -->
+            <div id="chat-container" class="chat-container">
+                <button class="chat-members-toggle" id="chat-members-toggle">群成员 <span id="chat-members-count"></span></button>
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-title">群成员</div>
+                    <div class="chat-members" id="chat-members"></div>
+                </div>
+                <div class="chat-sidebar-backdrop" id="chat-sidebar-backdrop"></div>
+                <div class="chat-main">
+                    <div class="chat-topic-banner" id="chat-topic-banner"></div>
+                    <div class="chat-messages" id="chat-messages"></div>
+                    <div class="chat-typing" id="chat-typing"></div>
+                    <div class="chat-input-bar" id="chat-input-bar">
+                        <div class="chat-mention-picker" id="chat-mention-picker" style="display:none;"></div>
+                        <div class="chat-mention-chips" id="chat-mention-chips"></div>
+                        <textarea id="chat-user-input" rows="1" placeholder="登录后可 @ 某人追问..." maxlength="500"></textarea>
+                        <button class="chat-send-btn" id="chat-send-btn">发送</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- 登录 / 注册模态框 -->
+    <div class="modal-backdrop" id="auth-modal">
+        <div class="modal">
+            <button class="modal-close" data-close-modal>×</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth-tab="login">登录</button>
+                <button class="auth-tab" data-auth-tab="register">注册</button>
+            </div>
+            <form class="auth-form" id="auth-form">
+                <input type="text" name="username" placeholder="用户名（3-32 位）"
+                       autocomplete="username" required minlength="3" maxlength="32">
+                <input type="password" name="password" placeholder="密码（至少 6 位）"
+                       autocomplete="current-password" required minlength="6" maxlength="64">
+                <input type="text" name="display_name" placeholder="昵称（可选，仅注册时）"
+                       class="auth-display-name" maxlength="32">
+                <div class="auth-error" id="auth-error"></div>
+                <button type="submit" class="primary-btn auth-submit">
+                    <span id="auth-submit-text">登录</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/zhihu-mode.js"></script>
+    <script src="/js/chat-mode.js"></script>
+    <script src="/js/clone.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
